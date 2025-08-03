@@ -1,0 +1,130 @@
+QUALIFICATION REQUIREMENTS API DOCUMENTATION
+===========================================
+
+Base URL: http://localhost:8000/api/v1/qualification-requirements/
+Authentication: Bearer token required
+
+----------------------------------------
+1. CREATE QUALIFICATION REQUIREMENT
+----------------------------------------
+Endpoint: POST /api/v1/qualification-requirements/
+Description: Create a new qualification requirement record
+
+Request Headers:
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Request Body:
+{
+  "course_id": 1,
+  "requirement_type": "Academic",
+  "description": "Bachelor's degree in Computer Science or related field",
+  "minimum_score": 3.0
+}
+
+Response (200 Success):
+{
+  "id": 1,
+  "course_id": 1,
+  "requirement_type": "Academic",
+  "description": "Bachelor's degree in Computer Science or related field",
+  "minimum_score": 3.0
+}
+
+----------------------------------------
+2. GET ALL QUALIFICATION REQUIREMENTS
+----------------------------------------
+Endpoint: GET /api/v1/qualification-requirements/
+Description: Get list of all qualification requirements (with pagination)
+
+Query Parameters:
+- skip (optional): Number of records to skip (default: 0)
+- limit (optional): Maximum number of records to return (default: 100)
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+[
+  {
+    "id": 1,
+    "course_id": 1,
+    "requirement_type": "Academic",
+    "description": "Bachelor's degree in Computer Science or related field",
+    "minimum_score": 3.0
+  }
+]
+
+----------------------------------------
+3. GET QUALIFICATION REQUIREMENT BY ID
+----------------------------------------
+Endpoint: GET /api/v1/qualification-requirements/{requirement_id}
+Description: Get a specific qualification requirement by ID
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+{
+  "id": 1,
+  "course_id": 1,
+  "requirement_type": "Academic",
+  "description": "Bachelor's degree in Computer Science or related field",
+  "minimum_score": 3.0
+}
+
+Error Response (404):
+{
+  "detail": "Qualification requirement not found"
+}
+
+----------------------------------------
+4. UPDATE QUALIFICATION REQUIREMENT
+----------------------------------------
+Endpoint: PUT /api/v1/qualification-requirements/{requirement_id}
+Description: Update a qualification requirement record
+
+Request Headers:
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Request Body:
+{
+  "course_id": 1,
+  "requirement_type": "Academic",
+  "description": "Master's degree in Computer Science or related field",
+  "minimum_score": 3.5
+}
+
+Response (200 Success):
+{
+  "id": 1,
+  "course_id": 1,
+  "requirement_type": "Academic",
+  "description": "Master's degree in Computer Science or related field",
+  "minimum_score": 3.5
+}
+
+Error Response (404):
+{
+  "detail": "Qualification requirement not found"
+}
+
+----------------------------------------
+5. DELETE QUALIFICATION REQUIREMENT
+----------------------------------------
+Endpoint: DELETE /api/v1/qualification-requirements/{requirement_id}
+Description: Delete a qualification requirement record
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+{
+  "message": "Qualification requirement deleted successfully"
+}
+
+Error Response (404):
+{
+  "detail": "Qualification requirement not found"
+} 

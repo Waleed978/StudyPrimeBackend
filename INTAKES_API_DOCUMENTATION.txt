@@ -1,0 +1,130 @@
+INTAKES API DOCUMENTATION
+========================
+
+Base URL: http://localhost:8000/api/v1/intakes/
+Authentication: Bearer token required
+
+----------------------------------------
+1. CREATE INTAKE
+----------------------------------------
+Endpoint: POST /api/v1/intakes/
+Description: Create a new intake record
+
+Request Headers:
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Request Body:
+{
+  "course_id": 1,
+  "intake": "Fall",
+  "year": 2024,
+  "fee_year": 2024
+}
+
+Response (200 Success):
+{
+  "id": 1,
+  "course_id": 1,
+  "intake": "Fall",
+  "year": 2024,
+  "fee_year": 2024
+}
+
+----------------------------------------
+2. GET ALL INTAKES
+----------------------------------------
+Endpoint: GET /api/v1/intakes/
+Description: Get list of all intakes (with pagination)
+
+Query Parameters:
+- skip (optional): Number of records to skip (default: 0)
+- limit (optional): Maximum number of records to return (default: 100)
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+[
+  {
+    "id": 1,
+    "course_id": 1,
+    "intake": "Fall",
+    "year": 2024,
+    "fee_year": 2024
+  }
+]
+
+----------------------------------------
+3. GET INTAKE BY ID
+----------------------------------------
+Endpoint: GET /api/v1/intakes/{intake_id}
+Description: Get a specific intake by ID
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+{
+  "id": 1,
+  "course_id": 1,
+  "intake": "Fall",
+  "year": 2024,
+  "fee_year": 2024
+}
+
+Error Response (404):
+{
+  "detail": "Intake not found"
+}
+
+----------------------------------------
+4. UPDATE INTAKE
+----------------------------------------
+Endpoint: PUT /api/v1/intakes/{intake_id}
+Description: Update an intake record
+
+Request Headers:
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Request Body:
+{
+  "course_id": 1,
+  "intake": "Spring",
+  "year": 2025,
+  "fee_year": 2025
+}
+
+Response (200 Success):
+{
+  "id": 1,
+  "course_id": 1,
+  "intake": "Spring",
+  "year": 2025,
+  "fee_year": 2025
+}
+
+Error Response (404):
+{
+  "detail": "Intake not found"
+}
+
+----------------------------------------
+5. DELETE INTAKE
+----------------------------------------
+Endpoint: DELETE /api/v1/intakes/{intake_id}
+Description: Delete an intake record
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+{
+  "message": "Intake deleted successfully"
+}
+
+Error Response (404):
+{
+  "detail": "Intake not found"
+} 

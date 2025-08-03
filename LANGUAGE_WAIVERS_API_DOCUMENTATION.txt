@@ -1,0 +1,130 @@
+LANGUAGE WAIVERS API DOCUMENTATION
+=================================
+
+Base URL: http://localhost:8000/api/v1/language-waivers/
+Authentication: Bearer token required
+
+----------------------------------------
+1. CREATE LANGUAGE WAIVER
+----------------------------------------
+Endpoint: POST /api/v1/language-waivers/
+Description: Create a new language waiver record
+
+Request Headers:
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Request Body:
+{
+  "course_id": 1,
+  "student_id": 1,
+  "waiver_reason": "Native English speaker",
+  "approved": true
+}
+
+Response (200 Success):
+{
+  "id": 1,
+  "course_id": 1,
+  "student_id": 1,
+  "waiver_reason": "Native English speaker",
+  "approved": true
+}
+
+----------------------------------------
+2. GET ALL LANGUAGE WAIVERS
+----------------------------------------
+Endpoint: GET /api/v1/language-waivers/
+Description: Get list of all language waivers (with pagination)
+
+Query Parameters:
+- skip (optional): Number of records to skip (default: 0)
+- limit (optional): Maximum number of records to return (default: 100)
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+[
+  {
+    "id": 1,
+    "course_id": 1,
+    "student_id": 1,
+    "waiver_reason": "Native English speaker",
+    "approved": true
+  }
+]
+
+----------------------------------------
+3. GET LANGUAGE WAIVER BY ID
+----------------------------------------
+Endpoint: GET /api/v1/language-waivers/{waiver_id}
+Description: Get a specific language waiver by ID
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+{
+  "id": 1,
+  "course_id": 1,
+  "student_id": 1,
+  "waiver_reason": "Native English speaker",
+  "approved": true
+}
+
+Error Response (404):
+{
+  "detail": "Language waiver not found"
+}
+
+----------------------------------------
+4. UPDATE LANGUAGE WAIVER
+----------------------------------------
+Endpoint: PUT /api/v1/language-waivers/{waiver_id}
+Description: Update a language waiver record
+
+Request Headers:
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Request Body:
+{
+  "course_id": 1,
+  "student_id": 1,
+  "waiver_reason": "Previous degree in English",
+  "approved": false
+}
+
+Response (200 Success):
+{
+  "id": 1,
+  "course_id": 1,
+  "student_id": 1,
+  "waiver_reason": "Previous degree in English",
+  "approved": false
+}
+
+Error Response (404):
+{
+  "detail": "Language waiver not found"
+}
+
+----------------------------------------
+5. DELETE LANGUAGE WAIVER
+----------------------------------------
+Endpoint: DELETE /api/v1/language-waivers/{waiver_id}
+Description: Delete a language waiver record
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+{
+  "message": "Language waiver deleted successfully"
+}
+
+Error Response (404):
+{
+  "detail": "Language waiver not found"
+} 

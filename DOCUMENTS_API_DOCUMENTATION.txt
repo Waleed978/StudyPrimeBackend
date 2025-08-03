@@ -1,0 +1,178 @@
+DOCUMENTS API DOCUMENTATION
+==========================
+
+Base URL: http://localhost:8000/api/v1/documents/
+Authentication: Bearer token required
+
+----------------------------------------
+1. CREATE DOCUMENT
+----------------------------------------
+Endpoint: POST /api/v1/documents/
+Description: Create a new document record
+
+Request Headers:
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Request Body:
+{
+  "file_name": "transcript.pdf",
+  "document_type": "transcript",
+  "file_path": "/uploads/transcript.pdf",
+  "uploaded_at": "2024-06-01T12:00:00",
+  "student_id": 1
+}
+
+Response (200 Success):
+{
+  "id": 1,
+  "file_name": "transcript.pdf",
+  "document_type": "transcript",
+  "file_path": "/uploads/transcript.pdf",
+  "uploaded_at": "2024-06-01T12:00:00",
+  "student_id": 1
+}
+
+----------------------------------------
+2. GET ALL DOCUMENTS
+----------------------------------------
+Endpoint: GET /api/v1/documents/
+Description: Get list of all documents (with pagination)
+
+Query Parameters:
+- skip (optional): Number of records to skip (default: 0)
+- limit (optional): Maximum number of records to return (default: 100)
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+[
+  {
+    "id": 1,
+    "file_name": "transcript.pdf",
+    "document_type": "transcript",
+    "file_path": "/uploads/transcript.pdf",
+    "uploaded_at": "2024-06-01T12:00:00",
+    "student_id": 1
+  },
+  {
+    "id": 2,
+    "file_name": "passport.pdf",
+    "document_type": "passport",
+    "file_path": "/uploads/passport.pdf",
+    "uploaded_at": "2024-06-02T09:30:00",
+    "student_id": 1
+  }
+]
+
+----------------------------------------
+3. GET DOCUMENT BY ID
+----------------------------------------
+Endpoint: GET /api/v1/documents/{doc_id}
+Description: Get a specific document by ID
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+{
+  "id": 1,
+  "file_name": "transcript.pdf",
+  "document_type": "transcript",
+  "file_path": "/uploads/transcript.pdf",
+  "uploaded_at": "2024-06-01T12:00:00",
+  "student_id": 1
+}
+
+Error Response (404):
+{
+  "detail": "Document not found"
+}
+
+----------------------------------------
+4. UPDATE DOCUMENT
+----------------------------------------
+Endpoint: PUT /api/v1/documents/{doc_id}
+Description: Update a document record
+
+Request Headers:
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Request Body:
+{
+  "file_name": "transcript_updated.pdf",
+  "document_type": "transcript",
+  "file_path": "/uploads/transcript_updated.pdf",
+  "uploaded_at": "2024-06-03T10:00:00",
+  "student_id": 1
+}
+
+Response (200 Success):
+{
+  "id": 1,
+  "file_name": "transcript_updated.pdf",
+  "document_type": "transcript",
+  "file_path": "/uploads/transcript_updated.pdf",
+  "uploaded_at": "2024-06-03T10:00:00",
+  "student_id": 1
+}
+
+Error Response (404):
+{
+  "detail": "Document not found"
+}
+
+----------------------------------------
+5. DELETE DOCUMENT
+----------------------------------------
+Endpoint: DELETE /api/v1/documents/{doc_id}
+Description: Delete a document record
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+{
+  "ok": true
+}
+
+Error Response (404):
+{
+  "detail": "Document not found"
+}
+
+----------------------------------------
+DATA VALIDATION RULES
+----------------------------------------
+- file_name: Required string
+- document_type: Optional string
+- file_path: Required string
+- uploaded_at: Optional datetime (ISO format)
+- student_id: Required integer (foreign key)
+
+----------------------------------------
+ERROR HANDLING
+----------------------------------------
+- 200: Success
+- 400: Bad Request (validation error)
+- 401: Unauthorized (invalid token)
+- 404: Not Found (document not found)
+- 422: Unprocessable Entity (validation error)
+
+Error Response Format:
+{
+  "detail": "Error message"
+}
+
+Validation Error Format:
+{
+  "detail": [
+    {
+      "loc": ["body", "field_name"],
+      "msg": "field required",
+      "type": "value_error.missing"
+    }
+  ]
+} 

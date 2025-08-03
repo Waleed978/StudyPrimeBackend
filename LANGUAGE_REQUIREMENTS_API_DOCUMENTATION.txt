@@ -1,0 +1,130 @@
+LANGUAGE REQUIREMENTS API DOCUMENTATION
+======================================
+
+Base URL: http://localhost:8000/api/v1/language-requirements/
+Authentication: Bearer token required
+
+----------------------------------------
+1. CREATE LANGUAGE REQUIREMENT
+----------------------------------------
+Endpoint: POST /api/v1/language-requirements/
+Description: Create a new language requirement record
+
+Request Headers:
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Request Body:
+{
+  "course_id": 1,
+  "language": "English",
+  "minimum_score": 6.5,
+  "test_type": "IELTS"
+}
+
+Response (200 Success):
+{
+  "id": 1,
+  "course_id": 1,
+  "language": "English",
+  "minimum_score": 6.5,
+  "test_type": "IELTS"
+}
+
+----------------------------------------
+2. GET ALL LANGUAGE REQUIREMENTS
+----------------------------------------
+Endpoint: GET /api/v1/language-requirements/
+Description: Get list of all language requirements (with pagination)
+
+Query Parameters:
+- skip (optional): Number of records to skip (default: 0)
+- limit (optional): Maximum number of records to return (default: 100)
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+[
+  {
+    "id": 1,
+    "course_id": 1,
+    "language": "English",
+    "minimum_score": 6.5,
+    "test_type": "IELTS"
+  }
+]
+
+----------------------------------------
+3. GET LANGUAGE REQUIREMENT BY ID
+----------------------------------------
+Endpoint: GET /api/v1/language-requirements/{requirement_id}
+Description: Get a specific language requirement by ID
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+{
+  "id": 1,
+  "course_id": 1,
+  "language": "English",
+  "minimum_score": 6.5,
+  "test_type": "IELTS"
+}
+
+Error Response (404):
+{
+  "detail": "Language requirement not found"
+}
+
+----------------------------------------
+4. UPDATE LANGUAGE REQUIREMENT
+----------------------------------------
+Endpoint: PUT /api/v1/language-requirements/{requirement_id}
+Description: Update a language requirement record
+
+Request Headers:
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Request Body:
+{
+  "course_id": 1,
+  "language": "English",
+  "minimum_score": 7.0,
+  "test_type": "IELTS"
+}
+
+Response (200 Success):
+{
+  "id": 1,
+  "course_id": 1,
+  "language": "English",
+  "minimum_score": 7.0,
+  "test_type": "IELTS"
+}
+
+Error Response (404):
+{
+  "detail": "Language requirement not found"
+}
+
+----------------------------------------
+5. DELETE LANGUAGE REQUIREMENT
+----------------------------------------
+Endpoint: DELETE /api/v1/language-requirements/{requirement_id}
+Description: Delete a language requirement record
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+{
+  "message": "Language requirement deleted successfully"
+}
+
+Error Response (404):
+{
+  "detail": "Language requirement not found"
+} 

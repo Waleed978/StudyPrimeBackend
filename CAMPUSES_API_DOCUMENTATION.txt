@@ -1,0 +1,130 @@
+CAMPUSES API DOCUMENTATION
+=========================
+
+Base URL: http://localhost:8000/api/v1/campuses/
+Authentication: Bearer token required
+
+----------------------------------------
+1. CREATE CAMPUS
+----------------------------------------
+Endpoint: POST /api/v1/campuses/
+Description: Create a new campus record
+
+Request Headers:
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Request Body:
+{
+  "university_id": 1,
+  "campus_name": "Oxford Main Campus",
+  "location": "Oxford",
+  "state": "Oxfordshire"
+}
+
+Response (200 Success):
+{
+  "id": 1,
+  "university_id": 1,
+  "campus_name": "Oxford Main Campus",
+  "location": "Oxford",
+  "state": "Oxfordshire"
+}
+
+----------------------------------------
+2. GET ALL CAMPUSES
+----------------------------------------
+Endpoint: GET /api/v1/campuses/
+Description: Get list of all campuses (with pagination)
+
+Query Parameters:
+- skip (optional): Number of records to skip (default: 0)
+- limit (optional): Maximum number of records to return (default: 100)
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+[
+  {
+    "id": 1,
+    "university_id": 1,
+    "campus_name": "Oxford Main Campus",
+    "location": "Oxford",
+    "state": "Oxfordshire"
+  }
+]
+
+----------------------------------------
+3. GET CAMPUS BY ID
+----------------------------------------
+Endpoint: GET /api/v1/campuses/{campus_id}
+Description: Get a specific campus by ID
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+{
+  "id": 1,
+  "university_id": 1,
+  "campus_name": "Oxford Main Campus",
+  "location": "Oxford",
+  "state": "Oxfordshire"
+}
+
+Error Response (404):
+{
+  "detail": "Campus not found"
+}
+
+----------------------------------------
+4. UPDATE CAMPUS
+----------------------------------------
+Endpoint: PUT /api/v1/campuses/{campus_id}
+Description: Update a campus record
+
+Request Headers:
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Request Body:
+{
+  "university_id": 1,
+  "campus_name": "Oxford Main Campus - Updated",
+  "location": "Oxford",
+  "state": "Oxfordshire"
+}
+
+Response (200 Success):
+{
+  "id": 1,
+  "university_id": 1,
+  "campus_name": "Oxford Main Campus - Updated",
+  "location": "Oxford",
+  "state": "Oxfordshire"
+}
+
+Error Response (404):
+{
+  "detail": "Campus not found"
+}
+
+----------------------------------------
+5. DELETE CAMPUS
+----------------------------------------
+Endpoint: DELETE /api/v1/campuses/{campus_id}
+Description: Delete a campus record
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+{
+  "message": "Campus deleted successfully"
+}
+
+Error Response (404):
+{
+  "detail": "Campus not found"
+} 

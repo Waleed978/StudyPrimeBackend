@@ -1,0 +1,235 @@
+CAMPUSES API DOCUMENTATION (UPDATED)
+===================================
+
+Base URL: http://localhost:8000/api/v1/campuses/
+Authentication: Bearer token required
+
+Note: This API has been updated to include new 'state' and 'country' fields.
+
+----------------------------------------
+1. CREATE CAMPUS
+----------------------------------------
+Endpoint: POST /api/v1/campuses/
+Description: Create a new campus record
+
+Request Headers:
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Request Body:
+{
+  "university_id": 1,
+  "campus_name": "Main Campus",
+  "location": "123 University Street",
+  "state": "NSW",
+  "country": "Australia"
+}
+
+Response (200 Success):
+{
+  "id": 1,
+  "university_id": 1,
+  "campus_name": "Main Campus",
+  "location": "123 University Street",
+  "state": "NSW",
+  "country": "Australia"
+}
+
+----------------------------------------
+2. GET ALL CAMPUSES
+----------------------------------------
+Endpoint: GET /api/v1/campuses/
+Description: Get list of all campuses (with pagination)
+
+Query Parameters:
+- skip (optional): Number of records to skip (default: 0)
+- limit (optional): Maximum number of records to return (default: 100)
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+[
+  {
+    "id": 1,
+    "university_id": 1,
+    "campus_name": "Main Campus",
+    "location": "123 University Street",
+    "state": "NSW",
+    "country": "Australia"
+  }
+]
+
+----------------------------------------
+3. GET CAMPUS BY ID
+----------------------------------------
+Endpoint: GET /api/v1/campuses/{campus_id}
+Description: Get a specific campus by ID
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+{
+  "id": 1,
+  "university_id": 1,
+  "campus_name": "Main Campus",
+  "location": "123 University Street",
+  "state": "NSW",
+  "country": "Australia"
+}
+
+Error Response (404):
+{
+  "detail": "Campus not found"
+}
+
+----------------------------------------
+4. UPDATE CAMPUS
+----------------------------------------
+Endpoint: PUT /api/v1/campuses/{campus_id}
+Description: Update a campus record
+
+Request Headers:
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Request Body:
+{
+  "university_id": 1,
+  "campus_name": "Downtown Campus",
+  "location": "456 Business District",
+  "state": "VIC",
+  "country": "Australia"
+}
+
+Response (200 Success):
+{
+  "id": 1,
+  "university_id": 1,
+  "campus_name": "Downtown Campus",
+  "location": "456 Business District",
+  "state": "VIC",
+  "country": "Australia"
+}
+
+Error Response (404):
+{
+  "detail": "Campus not found"
+}
+
+----------------------------------------
+5. DELETE CAMPUS
+----------------------------------------
+Endpoint: DELETE /api/v1/campuses/{campus_id}
+Description: Delete a campus record
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+{
+  "message": "Campus deleted successfully"
+}
+
+Error Response (404):
+{
+  "detail": "Campus not found"
+}
+
+----------------------------------------
+FIELD DESCRIPTIONS
+----------------------------------------
+
+- id: Unique identifier for the campus (auto-generated)
+- university_id: Foreign key reference to the university (required)
+- campus_name: Name of the campus (optional)
+- location: Physical address or location description (optional)
+- state: State or province where the campus is located (optional)
+- country: Country where the campus is located (optional)
+
+----------------------------------------
+RELATIONSHIPS
+----------------------------------------
+
+- Belongs to: University (many campuses can belong to one university)
+- Has many: Deposits, Payment Plans, Programs
+
+----------------------------------------
+VALIDATION RULES
+----------------------------------------
+
+- university_id: Must be a valid university ID that exists in the database
+- campus_name: String, optional
+- location: String, optional  
+- state: String, optional
+- country: String, optional
+
+----------------------------------------
+EXAMPLE USAGE SCENARIOS
+----------------------------------------
+
+1. Creating a campus with all fields:
+POST /api/v1/campuses/
+{
+  "university_id": 1,
+  "campus_name": "Sydney CBD Campus",
+  "location": "789 George Street, Sydney",
+  "state": "NSW",
+  "country": "Australia"
+}
+
+2. Creating a campus with minimal fields:
+POST /api/v1/campuses/
+{
+  "university_id": 1,
+  "campus_name": "Online Campus"
+}
+
+3. Updating only specific fields:
+PUT /api/v1/campuses/1
+{
+  "state": "QLD",
+  "country": "Australia"
+}
+
+----------------------------------------
+ERROR HANDLING
+----------------------------------------
+
+422 Validation Error (Invalid university_id):
+{
+  "detail": [
+    {
+      "loc": ["body", "university_id"],
+      "msg": "university_id must be a valid university ID",
+      "type": "value_error"
+    }
+  ]
+}
+
+422 Validation Error (Missing required field):
+{
+  "detail": [
+    {
+      "loc": ["body", "university_id"],
+      "msg": "field required",
+      "type": "value_error.missing"
+    }
+  ]
+}
+
+401 Unauthorized:
+{
+  "detail": "Not authenticated"
+}
+
+403 Forbidden:
+{
+  "detail": "Not enough permissions"
+}
+
+500 Internal Server Error:
+{
+  "detail": "Internal server error"
+} 

@@ -1,0 +1,118 @@
+UNIVERSITIES API DOCUMENTATION
+=============================
+
+Base URL: http://localhost:8000/api/v1/universities/
+Authentication: Bearer token required
+
+----------------------------------------
+1. CREATE UNIVERSITY
+----------------------------------------
+Endpoint: POST /api/v1/universities/
+Description: Create a new university record
+
+Request Headers:
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Request Body:
+{
+  "university_name": "Oxford University",
+  "country": "UK"
+}
+
+Response (200 Success):
+{
+  "id": 1,
+  "university_name": "Oxford University",
+  "country": "UK"
+}
+
+----------------------------------------
+2. GET ALL UNIVERSITIES
+----------------------------------------
+Endpoint: GET /api/v1/universities/
+Description: Get list of all universities (with pagination)
+
+Query Parameters:
+- skip (optional): Number of records to skip (default: 0)
+- limit (optional): Maximum number of records to return (default: 100)
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+[
+  {
+    "id": 1,
+    "university_name": "Oxford University",
+    "country": "UK"
+  }
+]
+
+----------------------------------------
+3. GET UNIVERSITY BY ID
+----------------------------------------
+Endpoint: GET /api/v1/universities/{university_id}
+Description: Get a specific university by ID
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+{
+  "id": 1,
+  "university_name": "Oxford University",
+  "country": "UK"
+}
+
+Error Response (404):
+{
+  "detail": "University not found"
+}
+
+----------------------------------------
+4. UPDATE UNIVERSITY
+----------------------------------------
+Endpoint: PUT /api/v1/universities/{university_id}
+Description: Update a university record
+
+Request Headers:
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Request Body:
+{
+  "university_name": "Oxford University - Updated",
+  "country": "UK"
+}
+
+Response (200 Success):
+{
+  "id": 1,
+  "university_name": "Oxford University - Updated",
+  "country": "UK"
+}
+
+Error Response (404):
+{
+  "detail": "University not found"
+}
+
+----------------------------------------
+5. DELETE UNIVERSITY
+----------------------------------------
+Endpoint: DELETE /api/v1/universities/{university_id}
+Description: Delete a university record
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+{
+  "message": "University deleted successfully"
+}
+
+Error Response (404):
+{
+  "detail": "University not found"
+} 

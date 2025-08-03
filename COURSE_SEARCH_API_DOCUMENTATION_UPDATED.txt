@@ -1,0 +1,208 @@
+COURSE SEARCH API DOCUMENTATION (UPDATED)
+========================================
+
+Base URL: http://localhost:8000/api/v1/course-search/
+Authentication: Bearer token required
+
+Note: This API has been updated to include new campus filtering options and response fields.
+
+----------------------------------------
+1. SEARCH COURSES
+----------------------------------------
+Endpoint: GET /api/v1/course-search/
+Description: Search courses with multiple optional filters
+
+Query Parameters:
+- university_name (optional): Filter by university name
+- campus_name (optional): Filter by campus name
+- state (optional): Filter by campus state
+- campus_country (optional): Filter by campus country (NEW)
+- program_level (optional): Filter by program level (e.g., "Master's", "PhD")
+- program_type (optional): Filter by program type (e.g., "Computer Science")
+- course_name (optional): Filter by course name
+- duration_year (optional): Filter by course duration
+- intake (optional): Filter by intake (e.g., "Fall", "Spring")
+- year (optional): Filter by intake year
+- skip (optional): Number of records to skip (default: 0)
+- limit (optional): Maximum number of records to return (default: 100)
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Example Request:
+GET /api/v1/course-search/?university_name=University&program_level=Master's&state=NSW&campus_country=Australia&limit=10
+
+Response (200 Success):
+[
+  {
+    "id": 1,
+    "course_name": "Advanced Computer Science",
+    "duration_year": 2,
+    "pre_reqs": "Bachelor's in Computer Science",
+    "program": {
+      "id": 1,
+      "level": "Master's",
+      "type": "Computer Science"
+    },
+    "campus": {
+      "id": 1,
+      "campus_name": "Main Campus",
+      "location": "123 University Street",
+      "state": "NSW",
+      "country": "Australia"
+    },
+    "university": {
+      "id": 1,
+      "university_name": "University of Technology",
+      "country": "Australia",
+      "city": "Sydney"
+    }
+  }
+]
+
+----------------------------------------
+FILTER EXAMPLES
+----------------------------------------
+
+1. Search by campus country:
+GET /api/v1/course-search/?campus_country=Australia
+
+2. Search by campus state:
+GET /api/v1/course-search/?state=NSW
+
+3. Search by both state and country:
+GET /api/v1/course-search/?state=NSW&campus_country=Australia
+
+4. Search by university and campus location:
+GET /api/v1/course-search/?university_name=University&campus_country=Australia&state=VIC
+
+5. Search by program level and campus country:
+GET /api/v1/course-search/?program_level=Master's&campus_country=Australia
+
+6. Search by course name and campus state:
+GET /api/v1/course-search/?course_name=Computer&state=NSW
+
+----------------------------------------
+RESPONSE FIELD DESCRIPTIONS
+----------------------------------------
+
+Course Object:
+- id: Unique course identifier
+- course_name: Name of the course
+- duration_year: Duration of the course in years
+- pre_reqs: Prerequisites for the course
+
+Program Object:
+- id: Unique program identifier
+- level: Program level (Bachelor's, Master's, PhD, etc.)
+- type: Program type/specialization
+
+Campus Object (UPDATED):
+- id: Unique campus identifier
+- campus_name: Name of the campus
+- location: Physical address or location description
+- state: State or province where campus is located (NEW)
+- country: Country where campus is located (NEW)
+
+University Object:
+- id: Unique university identifier
+- university_name: Name of the university
+- country: Country where university is located
+- city: City where university is located
+
+----------------------------------------
+FILTERING LOGIC
+----------------------------------------
+
+- All filters are optional and can be combined
+- Text-based filters use case-insensitive partial matching
+- Multiple filters are combined with AND logic
+- Pagination is applied after filtering
+- Results are ordered by course ID (ascending)
+
+----------------------------------------
+EXAMPLE SEARCH SCENARIOS
+----------------------------------------
+
+1. Find all Master's programs in Australia:
+GET /api/v1/course-search/?program_level=Master's&campus_country=Australia
+
+2. Find Computer Science courses in NSW:
+GET /api/v1/course-search/?program_type=Computer Science&state=NSW
+
+3. Find courses at a specific university in Victoria:
+GET /api/v1/course-search/?university_name=Melbourne&state=VIC
+
+4. Find 2-year courses in Sydney:
+GET /api/v1/course-search/?duration_year=2&campus_country=Australia&state=NSW
+
+5. Find Fall intake courses in Queensland:
+GET /api/v1/course-search/?intake=Fall&state=QLD
+
+----------------------------------------
+PAGINATION
+----------------------------------------
+
+Use skip and limit parameters for pagination:
+
+- skip: Number of records to skip (default: 0)
+- limit: Maximum number of records to return (default: 100, max: 1000)
+
+Example:
+GET /api/v1/course-search/?skip=20&limit=10
+
+This returns records 21-30 from the filtered results.
+
+----------------------------------------
+ERROR RESPONSES
+----------------------------------------
+
+401 Unauthorized:
+{
+  "detail": "Not authenticated"
+}
+
+403 Forbidden:
+{
+  "detail": "Not enough permissions"
+}
+
+422 Validation Error:
+{
+  "detail": [
+    {
+      "loc": ["query", "limit"],
+      "msg": "ensure this value is less than or equal to 1000",
+      "type": "value_error.number.not_le"
+    }
+  ]
+}
+
+500 Internal Server Error:
+{
+  "detail": "Internal server error"
+}
+
+----------------------------------------
+PERFORMANCE NOTES
+----------------------------------------
+
+- Complex queries with multiple filters may take longer to execute
+- Consider using pagination for large result sets
+- The API uses database indexes for optimal performance
+- Results are cached for frequently accessed queries
+
+----------------------------------------
+CHANGELOG
+----------------------------------------
+
+v2.0 (Current):
+- Added campus_country filter parameter
+- Added state and country fields to campus response object
+- Enhanced filtering capabilities
+- Improved response structure
+
+v1.0 (Previous):
+- Basic course search functionality
+- Limited filtering options
+- Basic response structure 

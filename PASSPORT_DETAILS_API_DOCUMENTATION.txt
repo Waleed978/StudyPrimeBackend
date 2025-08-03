@@ -1,0 +1,177 @@
+PASSPORT DETAILS API DOCUMENTATION
+===============================
+
+Base URL: http://localhost:8000/api/v1/passport-details/
+Authentication: Bearer token required
+
+----------------------------------------
+1. CREATE PASSPORT DETAIL
+----------------------------------------
+Endpoint: POST /api/v1/passport-details/
+Description: Create a new passport detail record
+
+Request Headers:
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Request Body:
+{
+  "passport_number": "A1234567",
+  "issue_country": "UK",
+  "issue_state": "England",
+  "issue_date": "2020-01-01",
+  "expiry_date": "2030-01-01",
+  "student_id": 1
+}
+
+Response (200 Success):
+{
+  "id": 1,
+  "passport_number": "A1234567",
+  "issue_country": "UK",
+  "issue_state": "England",
+  "issue_date": "2020-01-01",
+  "expiry_date": "2030-01-01",
+  "student_id": 1
+}
+
+----------------------------------------
+2. GET ALL PASSPORT DETAILS
+----------------------------------------
+Endpoint: GET /api/v1/passport-details/
+Description: Get list of all passport detail records (with pagination)
+
+Query Parameters:
+- skip (optional): Number of records to skip (default: 0)
+- limit (optional): Maximum number of records to return (default: 100)
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+[
+  {
+    "id": 1,
+    "passport_number": "A1234567",
+    "issue_country": "UK",
+    "issue_state": "England",
+    "issue_date": "2020-01-01",
+    "expiry_date": "2030-01-01",
+    "student_id": 1
+  }
+]
+
+----------------------------------------
+3. GET PASSPORT DETAIL BY ID
+----------------------------------------
+Endpoint: GET /api/v1/passport-details/{passport_id}
+Description: Get a specific passport detail record by ID
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+{
+  "id": 1,
+  "passport_number": "A1234567",
+  "issue_country": "UK",
+  "issue_state": "England",
+  "issue_date": "2020-01-01",
+  "expiry_date": "2030-01-01",
+  "student_id": 1
+}
+
+Error Response (404):
+{
+  "detail": "Passport detail not found"
+}
+
+----------------------------------------
+4. UPDATE PASSPORT DETAIL
+----------------------------------------
+Endpoint: PUT /api/v1/passport-details/{passport_id}
+Description: Update a passport detail record
+
+Request Headers:
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Request Body:
+{
+  "passport_number": "A1234567",
+  "issue_country": "UK",
+  "issue_state": "England",
+  "issue_date": "2020-01-01",
+  "expiry_date": "2030-01-01",
+  "student_id": 1
+}
+
+Response (200 Success):
+{
+  "id": 1,
+  "passport_number": "A1234567",
+  "issue_country": "UK",
+  "issue_state": "England",
+  "issue_date": "2020-01-01",
+  "expiry_date": "2030-01-01",
+  "student_id": 1
+}
+
+Error Response (404):
+{
+  "detail": "Passport detail not found"
+}
+
+----------------------------------------
+5. DELETE PASSPORT DETAIL
+----------------------------------------
+Endpoint: DELETE /api/v1/passport-details/{passport_id}
+Description: Delete a passport detail record
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+{
+  "ok": true
+}
+
+Error Response (404):
+{
+  "detail": "Passport detail not found"
+}
+
+----------------------------------------
+DATA VALIDATION RULES
+----------------------------------------
+- passport_number: Optional string
+- issue_country: Optional string
+- issue_state: Optional string
+- issue_date: Optional date (YYYY-MM-DD)
+- expiry_date: Optional date (YYYY-MM-DD)
+- student_id: Required integer (foreign key)
+
+----------------------------------------
+ERROR HANDLING
+----------------------------------------
+- 200: Success
+- 400: Bad Request (validation error)
+- 401: Unauthorized (invalid token)
+- 404: Not Found (passport detail not found)
+- 422: Unprocessable Entity (validation error)
+
+Error Response Format:
+{
+  "detail": "Error message"
+}
+
+Validation Error Format:
+{
+  "detail": [
+    {
+      "loc": ["body", "field_name"],
+      "msg": "field required",
+      "type": "value_error.missing"
+    }
+  ]
+} 

@@ -1,0 +1,136 @@
+PAYMENT PLANS API DOCUMENTATION
+==============================
+
+Base URL: http://localhost:8000/api/v1/payment-plans/
+Authentication: Bearer token required
+
+----------------------------------------
+1. CREATE PAYMENT PLAN
+----------------------------------------
+Endpoint: POST /api/v1/payment-plans/
+Description: Create a new payment plan record
+
+Request Headers:
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Request Body:
+{
+  "campus_id": 1,
+  "plan_name": "Monthly Installment",
+  "total_amount": 500000,
+  "installments": 12,
+  "installment_amount": 41667
+}
+
+Response (200 Success):
+{
+  "id": 1,
+  "campus_id": 1,
+  "plan_name": "Monthly Installment",
+  "total_amount": 500000,
+  "installments": 12,
+  "installment_amount": 41667
+}
+
+----------------------------------------
+2. GET ALL PAYMENT PLANS
+----------------------------------------
+Endpoint: GET /api/v1/payment-plans/
+Description: Get list of all payment plans (with pagination)
+
+Query Parameters:
+- skip (optional): Number of records to skip (default: 0)
+- limit (optional): Maximum number of records to return (default: 100)
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+[
+  {
+    "id": 1,
+    "campus_id": 1,
+    "plan_name": "Monthly Installment",
+    "total_amount": 500000,
+    "installments": 12,
+    "installment_amount": 41667
+  }
+]
+
+----------------------------------------
+3. GET PAYMENT PLAN BY ID
+----------------------------------------
+Endpoint: GET /api/v1/payment-plans/{plan_id}
+Description: Get a specific payment plan by ID
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+{
+  "id": 1,
+  "campus_id": 1,
+  "plan_name": "Monthly Installment",
+  "total_amount": 500000,
+  "installments": 12,
+  "installment_amount": 41667
+}
+
+Error Response (404):
+{
+  "detail": "Payment plan not found"
+}
+
+----------------------------------------
+4. UPDATE PAYMENT PLAN
+----------------------------------------
+Endpoint: PUT /api/v1/payment-plans/{plan_id}
+Description: Update a payment plan record
+
+Request Headers:
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Request Body:
+{
+  "campus_id": 1,
+  "plan_name": "Quarterly Installment",
+  "total_amount": 500000,
+  "installments": 4,
+  "installment_amount": 125000
+}
+
+Response (200 Success):
+{
+  "id": 1,
+  "campus_id": 1,
+  "plan_name": "Quarterly Installment",
+  "total_amount": 500000,
+  "installments": 4,
+  "installment_amount": 125000
+}
+
+Error Response (404):
+{
+  "detail": "Payment plan not found"
+}
+
+----------------------------------------
+5. DELETE PAYMENT PLAN
+----------------------------------------
+Endpoint: DELETE /api/v1/payment-plans/{plan_id}
+Description: Delete a payment plan record
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+{
+  "message": "Payment plan deleted successfully"
+}
+
+Error Response (404):
+{
+  "detail": "Payment plan not found"
+} 

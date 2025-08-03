@@ -1,0 +1,130 @@
+LANGUAGE TESTS API DOCUMENTATION
+===============================
+
+Base URL: http://localhost:8000/api/v1/language-tests/
+Authentication: Bearer token required
+
+----------------------------------------
+1. CREATE LANGUAGE TEST
+----------------------------------------
+Endpoint: POST /api/v1/language-tests/
+Description: Create a new language test record
+
+Request Headers:
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Request Body:
+{
+  "student_id": 1,
+  "test_type": "IELTS",
+  "score": 7.5,
+  "test_date": "2024-06-01"
+}
+
+Response (200 Success):
+{
+  "id": 1,
+  "student_id": 1,
+  "test_type": "IELTS",
+  "score": 7.5,
+  "test_date": "2024-06-01"
+}
+
+----------------------------------------
+2. GET ALL LANGUAGE TESTS
+----------------------------------------
+Endpoint: GET /api/v1/language-tests/
+Description: Get list of all language tests (with pagination)
+
+Query Parameters:
+- skip (optional): Number of records to skip (default: 0)
+- limit (optional): Maximum number of records to return (default: 100)
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+[
+  {
+    "id": 1,
+    "student_id": 1,
+    "test_type": "IELTS",
+    "score": 7.5,
+    "test_date": "2024-06-01"
+  }
+]
+
+----------------------------------------
+3. GET LANGUAGE TEST BY ID
+----------------------------------------
+Endpoint: GET /api/v1/language-tests/{test_id}
+Description: Get a specific language test by ID
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+{
+  "id": 1,
+  "student_id": 1,
+  "test_type": "IELTS",
+  "score": 7.5,
+  "test_date": "2024-06-01"
+}
+
+Error Response (404):
+{
+  "detail": "Language test not found"
+}
+
+----------------------------------------
+4. UPDATE LANGUAGE TEST
+----------------------------------------
+Endpoint: PUT /api/v1/language-tests/{test_id}
+Description: Update a language test record
+
+Request Headers:
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Request Body:
+{
+  "student_id": 1,
+  "test_type": "TOEFL",
+  "score": 100,
+  "test_date": "2024-07-01"
+}
+
+Response (200 Success):
+{
+  "id": 1,
+  "student_id": 1,
+  "test_type": "TOEFL",
+  "score": 100,
+  "test_date": "2024-07-01"
+}
+
+Error Response (404):
+{
+  "detail": "Language test not found"
+}
+
+----------------------------------------
+5. DELETE LANGUAGE TEST
+----------------------------------------
+Endpoint: DELETE /api/v1/language-tests/{test_id}
+Description: Delete a language test record
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+{
+  "message": "Language test deleted successfully"
+}
+
+Error Response (404):
+{
+  "detail": "Language test not found"
+} 

@@ -1,0 +1,198 @@
+ENGLISH TESTS API DOCUMENTATION
+==============================
+
+Base URL: http://localhost:8000/api/v1/english-tests/
+Authentication: Bearer token required
+
+----------------------------------------
+1. CREATE ENGLISH TEST
+----------------------------------------
+Endpoint: POST /api/v1/english-tests/
+Description: Create a new English test record
+
+Request Headers:
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Request Body:
+{
+  "exam_type": "IELTS",
+  "status": "completed",
+  "overall_score": 7.5,
+  "reading_score": 7.0,
+  "writing_score": 7.5,
+  "listening_score": 8.0,
+  "speaking_score": 7.0,
+  "exam_date": "2024-06-01",
+  "student_id": 1
+}
+
+Response (200 Success):
+{
+  "id": 1,
+  "exam_type": "IELTS",
+  "status": "completed",
+  "overall_score": 7.5,
+  "reading_score": 7.0,
+  "writing_score": 7.5,
+  "listening_score": 8.0,
+  "speaking_score": 7.0,
+  "exam_date": "2024-06-01",
+  "student_id": 1
+}
+
+----------------------------------------
+2. GET ALL ENGLISH TESTS
+----------------------------------------
+Endpoint: GET /api/v1/english-tests/
+Description: Get list of all English test records (with pagination)
+
+Query Parameters:
+- skip (optional): Number of records to skip (default: 0)
+- limit (optional): Maximum number of records to return (default: 100)
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+[
+  {
+    "id": 1,
+    "exam_type": "IELTS",
+    "status": "completed",
+    "overall_score": 7.5,
+    "reading_score": 7.0,
+    "writing_score": 7.5,
+    "listening_score": 8.0,
+    "speaking_score": 7.0,
+    "exam_date": "2024-06-01",
+    "student_id": 1
+  }
+]
+
+----------------------------------------
+3. GET ENGLISH TEST BY ID
+----------------------------------------
+Endpoint: GET /api/v1/english-tests/{test_id}
+Description: Get a specific English test record by ID
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+{
+  "id": 1,
+  "exam_type": "IELTS",
+  "status": "completed",
+  "overall_score": 7.5,
+  "reading_score": 7.0,
+  "writing_score": 7.5,
+  "listening_score": 8.0,
+  "speaking_score": 7.0,
+  "exam_date": "2024-06-01",
+  "student_id": 1
+}
+
+Error Response (404):
+{
+  "detail": "English test not found"
+}
+
+----------------------------------------
+4. UPDATE ENGLISH TEST
+----------------------------------------
+Endpoint: PUT /api/v1/english-tests/{test_id}
+Description: Update an English test record
+
+Request Headers:
+Content-Type: application/json
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Request Body:
+{
+  "exam_type": "IELTS",
+  "status": "completed",
+  "overall_score": 8.0,
+  "reading_score": 8.0,
+  "writing_score": 8.0,
+  "listening_score": 8.0,
+  "speaking_score": 8.0,
+  "exam_date": "2024-06-01",
+  "student_id": 1
+}
+
+Response (200 Success):
+{
+  "id": 1,
+  "exam_type": "IELTS",
+  "status": "completed",
+  "overall_score": 8.0,
+  "reading_score": 8.0,
+  "writing_score": 8.0,
+  "listening_score": 8.0,
+  "speaking_score": 8.0,
+  "exam_date": "2024-06-01",
+  "student_id": 1
+}
+
+Error Response (404):
+{
+  "detail": "English test not found"
+}
+
+----------------------------------------
+5. DELETE ENGLISH TEST
+----------------------------------------
+Endpoint: DELETE /api/v1/english-tests/{test_id}
+Description: Delete an English test record
+
+Request Headers:
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+Response (200 Success):
+{
+  "ok": true
+}
+
+Error Response (404):
+{
+  "detail": "English test not found"
+}
+
+----------------------------------------
+DATA VALIDATION RULES
+----------------------------------------
+- exam_type: Optional string
+- status: Optional string
+- overall_score: Optional float
+- reading_score: Optional float
+- writing_score: Optional float
+- listening_score: Optional float
+- speaking_score: Optional float
+- exam_date: Optional date (YYYY-MM-DD)
+- student_id: Required integer (foreign key)
+
+----------------------------------------
+ERROR HANDLING
+----------------------------------------
+- 200: Success
+- 400: Bad Request (validation error)
+- 401: Unauthorized (invalid token)
+- 404: Not Found (English test not found)
+- 422: Unprocessable Entity (validation error)
+
+Error Response Format:
+{
+  "detail": "Error message"
+}
+
+Validation Error Format:
+{
+  "detail": [
+    {
+      "loc": ["body", "field_name"],
+      "msg": "field required",
+      "type": "value_error.missing"
+    }
+  ]
+} 
