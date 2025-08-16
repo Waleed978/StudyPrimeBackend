@@ -32,4 +32,7 @@ def delete(db: Session, consultant_id: int) -> bool:
         return False
     db.delete(obj)
     db.commit()
-    return True 
+    return True
+
+def get_multi_with_user_info(db: Session, skip: int = 0, limit: int = 100) -> List[Consultant]:
+    return db.query(Consultant).join(Consultant.user).offset(skip).limit(limit).all() 

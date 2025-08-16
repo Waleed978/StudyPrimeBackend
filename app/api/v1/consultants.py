@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from app.schemas.consultant import ConsultantCreate, ConsultantRead, ConsultantUpdate
+from app.schemas.consultant import ConsultantCreate, ConsultantRead, ConsultantUpdate, ConsultantWithUserInfo
 from app.crud import crud_consultant
 from app.db.session import SessionLocal
 from typing import List
@@ -21,6 +21,14 @@ def create_consultant(consultant_in: ConsultantCreate, db: Session = Depends(get
 @router.get("/", response_model=List[ConsultantRead])
 def list_consultants(skip: int = 0, limit: int = 100, db: Session = Depends(get_db)):
     return crud_consultant.get_multi(db, skip=skip, limit=limit)
+
+@router.get("/with-user-info", response_model=List[ConsultantWithUserInfo])
+def list_consultants_with_user_info(skip: int = 0, limit: int = 100, db: Session = Depends(get_db)):
+    """
+    Get list of consultants with their user information including username and user_type.
+    This endpoint provides comprehensive consultant data including user credentials.
+    """
+    return crud_consultant.get_multi_with_user_info(db, skip=skip, limit=limit)
 
 @router.get("/{consultant_id}", response_model=ConsultantRead)
 def get_consultant(consultant_id: int, db: Session = Depends(get_db)):

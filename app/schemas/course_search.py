@@ -89,8 +89,8 @@ class CourseSearchResult(BaseModel):
     intake: str
     year: int
     first_year_tuition_fee: int  # Renamed from fee_year for clarity
-    deposit_amount: int
-    deposit_type: str  # Fixed or %
+    deposit_amount: Optional[int] = None
+    deposit_type: Optional[str] = None  # Fixed or %
     assessment_mode: Optional[str] = None
     payment_plans: Optional[List[PaymentPlanInfo]] = None
     has_language_waiver: Optional[LanguageWaiverInfo] = None

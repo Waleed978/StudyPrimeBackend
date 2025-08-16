@@ -32,4 +32,8 @@ def delete(db: Session, student_id: int) -> bool:
         return False
     db.delete(student)
     db.commit()
-    return True 
+    return True
+
+def get_by_ids(db: Session, student_ids: List[int]) -> List[Student]:
+    """Get multiple students by their IDs"""
+    return db.query(Student).filter(Student.id.in_(student_ids)).all() 

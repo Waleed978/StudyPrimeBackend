@@ -55,8 +55,8 @@ def search_courses(db: Session, filters: CourseSearchFilters) -> Dict[str, Any]:
      .join(Program, Program.campus_id == Campus.id)\
      .join(Course, Course.program_id == Program.id)\
      .join(Intake, Intake.course_id == Course.id)\
-     .join(first_deposit_subquery, first_deposit_subquery.c.campus_id == Campus.id)\
-     .join(Deposit, and_(Deposit.campus_id == Campus.id, Deposit.id == first_deposit_subquery.c.first_deposit_id))\
+     .outerjoin(first_deposit_subquery, first_deposit_subquery.c.campus_id == Campus.id)\
+     .outerjoin(Deposit, and_(Deposit.campus_id == Campus.id, Deposit.id == first_deposit_subquery.c.first_deposit_id))\
      .outerjoin(AssessmentMode, AssessmentMode.course_id == Course.id)\
      .outerjoin(PaymentPlan, PaymentPlan.campus_id == Campus.id)\
      .outerjoin(LanguageWaiver, LanguageWaiver.course_id == Course.id)\
