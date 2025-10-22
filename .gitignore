@@ -1,0 +1,5 @@
+server_creds.txt
+endpoint_documentation/
+
+# Environment variables
+.env
